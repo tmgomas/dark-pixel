@@ -21,7 +21,7 @@ export default function Navbar({ onOpenBetaModal, onOpenTrailerModal }: NavbarPr
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
+  const navLinks: { name: string; href: string; external?: boolean }[] = [
     { name: "Overview", href: "#overview" },
     { name: "Trailer", href: "#trailer" },
     { name: "Core Loop", href: "#core-loop" },
@@ -30,6 +30,7 @@ export default function Navbar({ onOpenBetaModal, onOpenTrailerModal }: NavbarPr
     { name: "Systems", href: "#systems" },
     { name: "About", href: "#about" },
     { name: "FAQ", href: "#faq" },
+    { name: "Play Mini Demo", href: "https://checkmatedemo.netlify.app", external: true },
   ];
 
   return (
@@ -40,7 +41,7 @@ export default function Navbar({ onOpenBetaModal, onOpenTrailerModal }: NavbarPr
           : "bg-gradient-to-b from-[#05070a]/95 via-[#05070a]/50 to-transparent py-4"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 xl:gap-4">
         {/* Brand Logo & Studio Name */}
         <a href="#overview" className="flex items-center gap-3 shrink-0 group">
           <div className="relative w-8 h-8 sm:w-9 sm:h-9 p-1 rounded-md bg-cyan-950/40 border border-cyan-500/40 group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.4)] transition-all">
@@ -64,12 +65,19 @@ export default function Navbar({ onOpenBetaModal, onOpenTrailerModal }: NavbarPr
         </a>
 
         {/* Center Desktop Navigation Pill */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#0a0f1d]/80 backdrop-blur-md border border-cyan-500/20 rounded-full px-3 py-1 shadow-inner">
+        <nav className="hidden lg:flex items-center gap-0.5 bg-[#0a0f1d]/80 backdrop-blur-md border border-cyan-500/20 rounded-full px-2.5 py-1 shadow-inner">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="whitespace-nowrap text-[11px] xl:text-xs font-mono uppercase tracking-wider text-slate-300 hover:text-cyan-300 px-2.5 xl:px-3 py-1.5 rounded-full transition-all hover:bg-cyan-500/10"
+              {...(link.external
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className={`whitespace-nowrap text-[11px] xl:text-xs font-mono uppercase tracking-wider px-2 xl:px-2.5 py-1.5 rounded-full transition-all ${
+                link.external
+                  ? "text-cyan-300 bg-cyan-500/15 border border-cyan-400/30 hover:bg-cyan-500/25 hover:text-cyan-200"
+                  : "text-slate-300 hover:text-cyan-300 hover:bg-cyan-500/10"
+              }`}
             >
               {link.name}
             </a>
@@ -121,8 +129,15 @@ export default function Navbar({ onOpenBetaModal, onOpenTrailerModal }: NavbarPr
               <a
                 key={link.name}
                 href={link.href}
+                {...(link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 onClick={() => setMobileMenuOpen(false)}
-                className="whitespace-nowrap text-xs font-mono uppercase tracking-wider text-slate-300 hover:text-cyan-400 p-2.5 rounded bg-[#0a0f1d]/80 border border-slate-800"
+                className={`whitespace-nowrap text-xs font-mono uppercase tracking-wider p-2.5 rounded border ${
+                  link.external
+                    ? "col-span-2 text-center text-cyan-300 bg-cyan-500/15 border-cyan-400/30 hover:bg-cyan-500/25"
+                    : "text-slate-300 hover:text-cyan-400 bg-[#0a0f1d]/80 border-slate-800"
+                }`}
               >
                 {link.name}
               </a>
